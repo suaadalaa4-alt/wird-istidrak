@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وِرد الاستدراك</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#242b28;--muted:#78817b;--green:#557b68;--pale:#e9f0eb;--line:#e6e8e2;--gold:#b38b53}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 60px}.hero{background:linear-gradient(130deg,#e9f0eb,#f7f0e5);border-radius:24px;padding:26px;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:30px}p{margin:6px 0;color:var(--muted);line-height:1.7}.stats,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.panel,.track{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.stat strong{font-size:25px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:0;border-radius:12px;padding:10px 14px;background:var(--pale);color:var(--green);font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--green);color:white}.panel{margin:14px 0}.panel h2{margin:0 0 12px;font-size:19px}.formrow{display:flex;gap:8px;flex-wrap:wrap}.formrow input,.formrow select,.formrow textarea,input[type=date],input[type=number]{border:1px solid var(--line);border-radius:11px;padding:11px;background:white;font:inherit;min-width:0}.formrow input[type=text]{flex:1;min-width:170px}.track{margin:10px 0}.trackhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.muted{color:var(--muted);font-size:13px}.item{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:11px 0}.item:first-of-type{margin-top:10px}.item .name{flex:1}.item small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:12px;padding:4px 8px;border-radius:20px;background:#f1eee7;color:#78623e}.done{opacity:.55}.done .name{text-decoration:line-through}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:12px}.progress{height:8px;background:#edf0eb;border-radius:20px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:var(--green)}.day{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#fff}.day h3{margin:0 0 8px}.checkline{display:flex;align-items:center;gap:8px;padding:6px 0}.hidden{display:none}.note{background:#faf6ed;border-radius:12px;padding:12px;color:#746345;font-size:13px;line-height:1.7}
+@media(max-width:700px){.stats,.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.formrow>*{width:100%}}
+</style></head>
+<body><main>
+<section class="hero"><div class="muted">مساحتك الخاصة للتعلّم والثبات</div><h1>وِرد الاستدراك 📚</h1><p>إشراق • مدرسة الأرقم للسيرة — رتّبي المحاضرات والكتب، ووزّعيها على أيامك، وتابعي المراجعات دون تشتّت.</p></section>
+<section class="stats">
+<div class="stat"><span class="muted">إجمالي المهام</span><strong id="total">0</strong></div><div class="stat"><span class="muted">أُنجزت</span><strong id="done">0</strong></div><div class="stat"><span class="muted">المتبقي</span><strong id="left">0</strong></div><div class="stat"><span class="muted">نسبة الإنجاز</span><strong id="pct">0%</strong></div>
+</section>
+<div class="tabs"><button class="tab active" data-tab="library">المكتبة</button><button class="tab" data-tab="plan">خطة الأيام</button><button class="tab" data-tab="reviews">المراجعات</button><button class="tab" data-tab="settings">إعدادات الخطة</button></div>
+<section id="library">
+<div class="panel"><h2>إضافة محاضرة أو جزء كتاب</h2><div class="formrow">
+<select id="track"><option value="ish1">إشراق — الفصل الأول</option><option value="ish2">إشراق — الفصل الثاني</option><option value="araq1">الأرقم — السيرة — الفصل الأول</option><option value="araq2">الأرقم — السيرة — الفصل الثاني</option></select>
+<select id="kind"><option value="محاضرة">محاضرة</option><option value="كتاب">كتاب / قراءة</option></select>
+<input id="title" type="text" placeholder="اسم المحاضرة أو الكتاب / الجزء">
+<input id="pages" type="text" placeholder="الصفحات (اختياري)">
+<button class="primary" id="add">إضافة</button></div><p class="muted">أضيفي أسماء المحاضرات والكتب بنفسك. للكتاب يمكنكِ تقسيمه إلى أجزاء مثل: من ص 1 إلى 20.</p></div>
+<div id="tracks"></div>
+</section>
+<section id="plan" class="hidden"><div class="panel"><h2>خطة الاستدراك</h2><p>أنشئي توزيعًا يوميًا متوازنًا. يقترح الموقع مهمة من كل مسار بالتناوب، ويمكنكِ تعديل الخطة يدويًا.</p><div class="formrow"><label>تاريخ البداية <input id="start" type="date"></label><label>تاريخ الانتهاء <input id="end" type="date"></label><button class="primary" id="generate">إنشاء / تحديث الخطة</button></div><div id="days"></div></div></section>
+<section id="reviews" class="hidden"><div class="panel"><h2>مراجعات مستحقة</h2><p>بعد إتمام المهمة تُضاف مراجعات بعد يوم و3 أيام و7 أيام و14 يومًا.</p><div id="reviewlist"></div></div></section>
+<section id="settings" class="hidden"><div class="panel"><h2>طريقة الدراسة</h2><div class="note">الموقع لا يجبركِ على محاضرة وكتاب معًا: يمكنكِ إدخال أجزاء الكتب كمهام مستقلة، أو وضع جزء كتاب في يوم المحاضرة. بعد إضافة المحتوى أنشئي الخطة، وإذا تغيرت ظروفك أعيدي توليدها.</div><p>البيانات محفوظة على هذا المتصفح والجهاز فقط. لا تمسحي بيانات المتصفح إذا أردتِ الاحتفاظ بتقدمك.</p><button id="export">تنزيل نسخة احتياطية من بياناتي</button><label class="tab" style="display:inline-block">استعادة نسخة <input id="import" type="file" accept="application/json" style="max-width:180px"></label></div></section>
+</main>
+<script>
+const names={ish1:"إشراق — الفصل الأول",ish2:"إشراق — الفصل الثاني",araq1:"الأرقم — السيرة — الفصل الأول",araq2:"الأرقم — السيرة — الفصل الثاني"};
+let data=JSON.parse(localStorage.getItem("wirdData")||'{"items":[],"plan":{},"reviews":[]}');
+const $=id=>document.getElementById(id),save=()=>{localStorage.setItem("wirdData",JSON.stringify(data));render()};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let total=data.items.length,done=data.items.filter(x=>x.done).length;$("total").textContent=total;$("done").textContent=done;$("left").textContent=total-done;$("pct").textContent=(total?Math.round(done/total*100):0)+"%";
+$("tracks").innerHTML=Object.keys(names).map(k=>{let a=data.items.filter(x=>x.track===k),d=a.filter(x=>x.done).length;return `<div class="track"><div class="trackhead"><b>${names[k]}</b><span class="pill">${d}/${a.length} منجزة</span></div><div class="progress"><span style="width:${a.length?d/a.length*100:0}%"></span></div>${a.length?a.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggle('${x.id}')"><div class="name"><b>${esc(x.title)}</b><small>${x.kind}${x.pages?' • '+esc(x.pages):''}</small></div><div class="actions"><button onclick="editItem('${x.id}')">تعديل</button><button onclick="removeItem('${x.id}')">حذف</button></div></div>`).join(""):'<p class="muted">لم تُضف عناصر لهذا الفصل بعد.</p>'}</div>`}).join("");
+renderPlan();renderReviews();
+}
+$("add").onclick=()=>{let title=$("title").value.trim();if(!title)return alert("اكتبي اسم المحاضرة أو الكتاب أولًا");data.items.push({id:crypto.randomUUID(),track:$("track").value,kind:$("kind").value,title,pages:$("pages").value.trim(),done:false,completedAt:null});$("title").value="";$("pages").value="";save()};
+window.toggle=id=>{let x=data.items.find(x=>x.id===id);x.done=!x.done;x.completedAt=x.done?new Date().toISOString().slice(0,10):null;if(x.done)[1,3,7,14].forEach(n=>data.reviews.push({id:crypto.randomUUID(),itemId:id,due:addDays(x.completedAt,n),gap:n,done:false}));else data.reviews=data.reviews.filter(r=>r.itemId!==id);save()};
+window.removeItem=id=>{if(confirm("حذف هذا العنصر؟")){data.items=data.items.filter(x=>x.id!==id);data.reviews=data.reviews.filter(r=>r.itemId!==id);Object.keys(data.plan).forEach(d=>data.plan[d]=data.plan[d].filter(i=>i!==id));save()}};
+window.editItem=id=>{let x=data.items.find(x=>x.id===id),v=prompt("تعديل الاسم",x.title);if(v&&v.trim()){x.title=v.trim();save()}};
+function addDays(s,n){let d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function renderPlan(){let days=Object.keys(data.plan).sort();$("days").innerHTML=days.length?days.map(d=>`<div class="day"><h3>${d}</h3>${data.plan[d].map(id=>{let x=data.items.find(i=>i.id===id);return x?`<div class="checkline"><input type="checkbox" ${x.done?'checked':''} onchange="toggle('${id}')"><span>${esc(names[x.track])} — ${esc(x.title)} <span class="pill">${x.kind}</span></span></div>`:''}).join("")}</div>`).join(""):"<p class='muted'>لم تُنشأ خطة بعد. أضيفي المحتوى ثم اختاري تاريخ البداية والنهاية.</p>"}
+function renderReviews(){let list=data.reviews.filter(r=>!r.done).sort((a,b)=>a.due.localeCompare(b.due));$("reviewlist").innerHTML=list.length?list.map(r=>{let x=data.items.find(i=>i.id===r.itemId);return x?`<div class="item"><input type="checkbox" onchange="reviewDone('${r.id}')"><div class="name"><b>${esc(x.title)}</b><small>${names[x.track]} • مراجعة بعد ${r.gap} أيام • موعدها ${r.due}</small></div></div>`:""}).join(""):"<p class='muted'>لا توجد مراجعات معلّقة حاليًا. أكملي مهمة لتُضاف مراجعاتها.</p>"}
+window.reviewDone=id=>{let r=data.reviews.find(x=>x.id===id);r.done=true;save()};
+$("generate").onclick=()=>{let s=$("start").value,e=$("end").value;if(!s||!e||e<s)return alert("اختاري تاريخ بداية ونهاية صحيحين");let dates=[],d=new Date(s+"T12:00:00"),last=new Date(e+"T12:00:00");while(d<=last){dates.push(d.toISOString().slice(0,10));d.setDate(d.getDate()+1)}let pending=data.items.filter(x=>!x.done),queues=Object.keys(names).map(k=>pending.filter(x=>x.track===k));data.plan={};let idx=queues.map(()=>0);dates.forEach((day,di)=>{data.plan[day]=[];queues.forEach((q,j)=>{if(q[idx[j]])data.plan[day].push(q[idx[j]++].id)})});save();alert("تم إنشاء الخطة! يمكنكِ متابعة كل يوم من تبويب خطة الأيام.")};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");["library","plan","reviews","settings"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab))});
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wird-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("import").onchange=async ev=>{try{data=JSON.parse(await ev.target.files[0].text());save();alert("تم استرجاع البيانات")}catch(e){alert("الملف غير صالح")}};
+$("start").value=new Date().toISOString().slice(0,10);let end=new Date();end.setDate(end.getDate()+30);$("end").value=end.toISOString().slice(0,10);render();
+</script></body></html>
